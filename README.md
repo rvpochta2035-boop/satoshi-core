@@ -58,10 +58,12 @@ Do not report vulnerabilities in public issues if they could put users or infras
 
 ## Funding and donations
 
-Voluntary support may help pay for development infrastructure, testing, documentation, and independent security review. No donation purchases equity, tokens, a guaranteed allocation, or a right to financial returns. Funding arrangements and addresses will only be published after they are verified and the recipient and accounting process are clearly disclosed.
+Voluntary support may help pay for SATOSHI development infrastructure, testing, documentation, and independent security review. The published Solana donation address and the terms of support are documented in [DONATIONS.md](DONATIONS.md).
+
+A donation is not a token purchase, investment, loan, equity interest, guaranteed allocation, or promise of financial return. SATOSHI remains a pre-alpha project and has no operational mainnet or production-ready wallet.
 
 ## Disclaimer
 
-This is experimental software and research. It is provided without warranties. Cryptocurrency development and use involve substantial technical, legal, and financial risks. Do not send funds to addresses claiming to be official unless they are published and independently verified in this repository.
+This is experimental software and research. It is provided without warranties. Cryptocurrency development and use involve substantial technical, legal, and financial risks. Crypto transfers are generally irreversible; independently verify the donation address and network before sending funds.
 
 **A network belongs to everyone.**
