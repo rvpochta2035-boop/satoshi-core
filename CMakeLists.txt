@@ -10,6 +10,7 @@ option(SATOSHI_BUILD_TESTS "Build SATOSHI unit tests" ON)
 
 add_library(satoshi_core
     src/core/version.cpp
+    src/consensus/block_header.cpp
 )
 
 target_include_directories(satoshi_core
