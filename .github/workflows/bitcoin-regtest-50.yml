@@ -1,0 +1,58 @@
+name: Bitcoin Core Regtest 50 BTC Lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Start isolated Bitcoin Core Regtest node
+        run: |
+          docker run -d --name btc-regtest \
+            -v "$RUNNER_TEMP/bitcoin-data:/home/bitcoin/.bitcoin" \
+            ruimarinho/bitcoin-core:28.0 \
+            -regtest=1 -server -printtoconsole
+
+      - name: Create wallets and mine 50 test BTC
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for i in {1..30}; do
+            if docker exec btc-regtest bitcoin-cli -regtest getblockchaininfo >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+
+          docker exec btc-regtest bitcoin-cli -regtest createwallet owner
+          docker exec btc-regtest bitcoin-cli -regtest createwallet maturity
+
+          OWNER_ADDRESS="$(docker exec btc-regtest bitcoin-cli -regtest -rpcwallet=owner getnewaddress)"
+          MATURITY_ADDRESS="$(docker exec btc-regtest bitcoin-cli -regtest -rpcwallet=maturity getnewaddress)"
+
+          echo "Regtest owner address: $OWNER_ADDRESS"
+          docker exec btc-regtest bitcoin-cli -regtest generatetoaddress 1 "$OWNER_ADDRESS"
+          docker exec btc-regtest bitcoin-cli -regtest generatetoaddress 100 "$MATURITY_ADDRESS"
+
+          BALANCE="$(docker exec btc-regtest bitcoin-cli -regtest -rpcwallet=owner getbalance)"
+          HEIGHT="$(docker exec btc-regtest bitcoin-cli -regtest getblockcount)"
+
+          echo "Owner wallet balance: $BALANCE test BTC"
+          echo "Regtest block height: $HEIGHT"
+
+          test "$BALANCE" = "50.00000000"
+          echo "SUCCESS: 50 test BTC confirmed in the isolated Regtest wallet."
+
+      - name: Show node version
+        if: always()
+        run: docker exec btc-regtest bitcoin-cli -version || true
+
+      - name: Stop node
+        if: always()
+        run: docker rm -f btc-regtest || true
